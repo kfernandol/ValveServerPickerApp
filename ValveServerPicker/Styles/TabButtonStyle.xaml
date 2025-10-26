@@ -1,0 +1,110 @@
+﻿<!--  Agrega este estilo a tus recursos  -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="GridBasedTabControl" TargetType="{x:Type TabControl}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabControl}">
+                    <Grid KeyboardNavigation.TabNavigation="Local">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!--  Header area con Grid personalizado  -->
+                        <Grid x:Name="HeaderGrid" Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  Container para los TabItems con Grid layout  -->
+                            <ContentPresenter
+                                x:Name="TabItem0"
+                                Grid.Column="0"
+                                Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Items[0]}"
+                                ContentTemplate="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ItemTemplate}" />
+
+                            <ContentPresenter
+                                x:Name="TabItem1"
+                                Grid.Column="1"
+                                Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Items[1]}"
+                                ContentTemplate="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ItemTemplate}" />
+                        </Grid>
+
+                        <!--  Content area  -->
+                        <Border
+                            Grid.Row="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            KeyboardNavigation.DirectionalNavigation="Contained"
+                            KeyboardNavigation.TabIndex="2"
+                            KeyboardNavigation.TabNavigation="Local">
+                            <ContentPresenter
+                                x:Name="PART_SelectedContentHost"
+                                Margin="0"
+                                ContentSource="SelectedContent" />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Pero hay una forma MÁS SIMPLE usando ItemContainerStyle:  -->
+
+    <Style x:Key="EqualWidthTabItem" TargetType="{x:Type TabItem}">
+        <Setter Property="Width" Value="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=TabControl}, Converter={StaticResource WidthDividerConverter}}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#6B7280" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabItem}">
+                    <Border
+                        Name="TabBorder"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="8,8,0,0">
+                        <ContentPresenter
+                            Name="ContentSite"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            ContentSource="Header"
+                            RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!--  Hover state  -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TabBorder" Property="Background" Value="#F3F4F6" />
+                            <Setter Property="Foreground" Value="#374151" />
+                        </Trigger>
+
+                        <!--  Selected state - Dark Gray  -->
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="TabBorder" Property="Background" Value="#374151" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                            <Setter Property="Panel.ZIndex" Value="100" />
+                        </Trigger>
+
+                        <!--  Disabled state  -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#9CA3AF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
